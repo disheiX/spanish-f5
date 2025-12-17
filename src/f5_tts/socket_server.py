@@ -1,16 +1,19 @@
+import os
 import socket
 import struct
 import torch
 import torchaudio
 from threading import Thread
+from cached_path import cached_path
 
+base_dir = os.path.dirname(__file__)
 
 import gc
 import traceback
 
 
-from infer.utils_infer import infer_batch_process, preprocess_ref_audio_text, load_vocoder, load_model
-from model.backbones.dit import DiT
+from f5_tts.infer.utils_infer import infer_batch_process, preprocess_ref_audio_text, load_vocoder, load_model
+from f5_tts.model.backbones.dit import DiT
 
 
 class TTSStreamingProcessor:
@@ -143,10 +146,10 @@ def start_server(host, port, processor):
 if __name__ == "__main__":
     try:
         # Load the model and vocoder using the provided files
-        ckpt_file = ""  # pointing your checkpoint "ckpts/model/model_1096.pt"
+        ckpt_file = str(cached_path("hf://jpgallegoar/F5-Spanish/model_1200000.safetensors"))
         vocab_file = ""  # Add vocab file path if needed
-        ref_audio = ""  # add ref audio"./tests/ref_audio/reference.wav"
-        ref_text = ""
+        ref_audio = os.path.join(base_dir, "infer/examples/basic/dalas.mp3") # add ref audio"./tests/ref_audio/reference.wav"
+        ref_text = "Tres mil laiks esta basura. Lo publicó el tres de junio y yo me di cuenta el uno de julio. Es de verdad, un completo y asqueroso asco. Pues bueno, que resulta, que mientras estaban falsificando laiks míos, usándome para llamar la atención, de paso acusandome de basura."
 
         # Initialize the processor with the model and vocoder
         processor = TTSStreamingProcessor(

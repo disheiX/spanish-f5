@@ -738,8 +738,8 @@ Para los mejores resultados, intenta convertir tu audio de referencia a WAV o MP
 @click.option("--api", "-a", default=True, is_flag=True, help="Permitir acceso a la API")
 def main(port, host, share, api):
     global app
-    print("Iniciando la aplicación...")
-    app.queue(api_open=api).launch(server_name=host, server_port=port, share=True, show_api=api)
+    print("Iniciando la aplicación...", api)
+    app.queue(api_open=api).launch(server_name=host, server_port=port, share=False, show_api=api)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,38 @@
+[
+    {
+        "name": "Regular",
+        "audio": "infer/examples/basic/basic_ref_en.wav",
+        "ref_text": "Some call me nature, others call me mother nature"
+    },
+    {
+        "name": "dalas2",
+        "audio": "infer/examples/basic/dalas.mp3",
+        "ref_text": "Tres mil laiks esta basura. Lo publicó el tres de junio y yo me di cuenta el uno de julio. Es de verdad, un completo y asqueroso asco. Pues bueno, que resulta, que mientras estaban falsificando laiks míos, usándome para llamar la atención, de paso acusandome de basura."
+    },
+    {
+        "name": "dalas",
+        "audio": "infer/examples/basic/dalas4.wav",
+        "ref_text": "Lo siguiente a cero empatía, es repulsivo eh, es repulsivo que venga alguien aquí a decirme lo que dejo o dejo de cobrar cuando me han quitado un montón de dinero por mierdas falsas"
+    },
+    {
+        "name": "toon2",
+        "audio": "infer/examples/basic/toon2.mp3",
+        "ref_text": "Le toca al Tomy o al dishei. Puta, no esta ni concentrado mi compañero"
+    },
+    {
+        "name": "rh",
+        "audio": "infer/examples/basic/rh.mp3",
+        "ref_text": "Hemos visto la irrupción de la inteligencia artificial ChatGPT, por ejemplo. Vamos, pa, pa mencionar una. La irrupción así, desatada de"
+    },
+    {
+        "name": "toon",
+        "audio": "infer/examples/basic/toon.mp3",
+        "ref_text": "Con Medicinet se busca reformar rotundamente los sistemas actuales de salud mediante la democratización de tus datos, haciéndolo mucho más seguro, sencillo, robusto y gratuito para"
+    },
+    {
+        "name": "dario",
+        "audio": "infer/examples/basic/dario.mp3",
+        "ref_text": "Nosotros cuando couchamos a nuestros clientes, lo primero que hacemos es el dominio. ¿Cómo está tu tiempo? ¿Cómo está el manejo de los dineros? Qué reportes, qué KPI, etcétera, cómo está la entrega"
+    }
+]
+

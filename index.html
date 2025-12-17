@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>F5-TTS Client</title>
+</head>
+<body>
+    <h1>F5-TTS Demo</h1>
+    <form id="tts-form">
+        <label for="tts-text">Text:</label>
+        <input type="text" id="tts-text" name="tts-text" size="80" required>
+        <button type="submit">Generate & Play</button>
+    </form>
+    <audio id="audio-player" controls style="display:none;"></audio>
+    <script>
+        const form = document.getElementById('tts-form');
+        const audioPlayer = document.getElementById('audio-player');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = document.getElementById('tts-text').value;
+            audioPlayer.style.display = 'none';
+            audioPlayer.src = '';
+            try {
+                // Use absolute URL to backend
+                const response = await fetch('http://localhost:8000/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text })
+                });
+                if (!response.ok) throw new Error('TTS generation failed');
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+                audioPlayer.src = url;
+                audioPlayer.style.display = 'block';
+                audioPlayer.play();
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        });
+    </script>
+</body>
+</html>
